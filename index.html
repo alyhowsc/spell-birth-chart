@@ -126,7 +126,7 @@
 
       /* ---------- Wordmark + header ---------- */
       .wordmark { text-align: center; padding: 34px 0 4px; }
-      .wordmark img.logo { width: min(300px, 72vw); height: auto; display: block; margin: 0 auto; }
+      .wordmark img.logo { width: min(215px, 58vw); height: auto; display: block; margin: 0 auto; }
       .wordmark img.logo-dark { display: none; }
       @media (prefers-color-scheme: dark) {
         .wordmark img.logo-light { display: none; }
@@ -424,7 +424,7 @@
         <h1>Your birth chart,<br />cast in full.</h1>
         <p class="lede">A real natal chart — every planet, every house, the aspects between them — calculated the way astrologers have always done it: from the exact moment and place you arrived. Your Big Three appear first, as a keepsake card. The full chart is right below it.</p>
         <p class="script-line">small rituals, everyday magic</p>
-        <div><span class="free-note">Free · No email · Nothing leaves your device</span></div>
+        <div><span class="free-note">Free | No email | Nothing leaves your device</span></div>
       </header>
 
       <section aria-labelledby="how-h">
@@ -547,11 +547,11 @@
           <h2 id="asp-h">Aspects</h2>
           <p class="section-intro">Aspects are the angles planets make to each other — the conversations inside the chart. Harmonious angles tend to flow; tense ones tend to spark growth.</p>
           <div class="aspect-legend">
-            <span><b style="color:var(--accent-ink)">☌</b> Conjunction · blends</span>
-            <span><b style="color:var(--soft-aspect)">⚹</b> Sextile · opportunity</span>
-            <span><b style="color:var(--soft-aspect)">△</b> Trine · ease</span>
-            <span><b style="color:var(--hard)">□</b> Square · tension</span>
-            <span><b style="color:var(--hard)">☍</b> Opposition · polarity</span>
+            <span><b style="color:var(--accent-ink)">☌</b> Conjunction | blends</span>
+            <span><b style="color:var(--soft-aspect)">⚹</b> Sextile | opportunity</span>
+            <span><b style="color:var(--soft-aspect)">△</b> Trine | ease</span>
+            <span><b style="color:var(--hard)">□</b> Square | tension</span>
+            <span><b style="color:var(--hard)">☍</b> Opposition | polarity</span>
           </div>
           <div id="aspectWrap"></div>
           <div class="stacked-cards" id="aspectCards"></div>
@@ -592,7 +592,7 @@
       <footer class="page-foot">
         <p class="script-line">made for moments that bring you back to yourself</p>
         <p>Positions are geocentric and calculated with standard orbital elements (the method published by Paul Schlyter, cross-checked against known ephemerides) — accurate to a few arc-minutes for most bodies, which is well within what a natal reading needs. The Moon is shown without the small topocentric (parallax) correction. House cusps use Whole Sign by default — the system CHANI uses — or Placidus, as selected. If your birth time came from family memory rather than a certificate, treat the Rising sign and house placements as approximate — the Ascendant moves about 1° every four minutes.</p>
-        <p>SPELL Apothecary · Lexington, South Carolina · Women-owned</p>
+        <p>SPELL Apothecary | Lexington, South Carolina | Women-owned</p>
       </footer>
     </div>
 
@@ -1134,19 +1134,19 @@
             + "<span class='glyph'>" + glyph + "</span>"
             + "<p class='role'>" + role + "</p>"
             + "<h3>" + s.name + "</h3>"
-            + "<p class='deg'>" + s.glyph + "\uFE0E " + fmtDeg(lonDeg) + (extra ? " · " + extra : "") + "</p>"
+            + "<p class='deg'>" + s.glyph + "\uFE0E " + fmtDeg(lonDeg) + (extra ? " | " + extra : "") + "</p>"
             + "<p class='reading'>" + reading + "</p></div>";
         }
         var sunS = signOf(pos.sun.lon), moonS = signOf(pos.moon.lon);
-        cards.push(card("Sun · your core light", "☉", pos.sun.lon, READINGS.sun[sunS.name], chart.cusps ? houseLabel(chart, pos.sun.lon) : ""));
-        cards.push(card("Moon · your inner weather", "☽", pos.moon.lon, READINGS.moon[moonS.name], chart.cusps ? houseLabel(chart, pos.moon.lon) : ""));
+        cards.push(card("Sun | your core light", "☉", pos.sun.lon, READINGS.sun[sunS.name], chart.cusps ? houseLabel(chart, pos.sun.lon) : ""));
+        cards.push(card("Moon | your inner weather", "☽", pos.moon.lon, READINGS.moon[moonS.name], chart.cusps ? houseLabel(chart, pos.moon.lon) : ""));
         if (chart.angles) {
           var risS = signOf(chart.angles.asc);
-          cards.push(card("Rising · the door you walk through", risS.glyph, chart.angles.asc, READINGS.rising[risS.name], "Ascendant"));
+          cards.push(card("Rising | the door you walk through", risS.glyph, chart.angles.asc, READINGS.rising[risS.name], "Ascendant"));
         } else {
           cards.push("<div class='bt-card'>"
             + "<span class='glyph'>↑</span>"
-            + "<p class='role'>Rising · the door you walk through</p>"
+            + "<p class='role'>Rising | the door you walk through</p>"
             + "<h3>Needs the hour</h3>"
             + "<p class='deg'>Ascendant</p>"
             + "<p class='reading'>Your Rising sign belongs to the exact hour and minute — it changes about every two hours. Add a birth time any time and this card completes itself.</p></div>");
@@ -1154,7 +1154,7 @@
         $("bigThree").innerHTML = cards.join("");
         var btText = "My Big Three — Sun in " + sunS.name + ", Moon in " + moonS.name
           + (chart.angles ? ", " + risS.name + " Rising" : " (Rising needs my birth time)")
-          + " · cast with the SPELL Apothecary birth chart calculator";
+          + " | cast with the SPELL Apothecary birth chart calculator";
         $("copyBtn").onclick = function () {
           function done() { $("copyStatus").textContent = "Copied — paste it anywhere."; }
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1250,7 +1250,7 @@
         function addRow(glyph, name, lonDeg, houseTxt, retro) {
           var s = signOf(lonDeg);
           rows.push("<tr><td><span class='pl-glyph'>" + glyph + "</span>" + name + "</td><td>" + s.glyph + "\uFE0E " + s.name + "</td><td>" + fmtDeg(lonDeg) + "</td><td>" + houseTxt + "</td></tr>");
-          cards.push("<div class='placement-card'><div class='pc-head'><span class='pc-name'>" + glyph + " " + name + "</span><span class='pc-sign'>" + s.glyph + "\uFE0E " + s.name + " " + fmtDeg(lonDeg) + "</span></div><div class='pc-meta'>" + houseTxt + (retro ? " · Retrograde" : "") + " · " + s.element + "</div></div>");
+          cards.push("<div class='placement-card'><div class='pc-head'><span class='pc-name'>" + glyph + " " + name + "</span><span class='pc-sign'>" + s.glyph + "\uFE0E " + s.name + " " + fmtDeg(lonDeg) + "</span></div><div class='pc-meta'>" + houseTxt + (retro ? " | Retrograde" : "") + " | " + s.element + "</div></div>");
         }
         PLANETS.forEach(function (p) {
           addRow(p.glyph, p.name + (chart.retro && chart.retro[p.key] ? " ℞" : ""), chart.positions[p.key].lon, houseLabel(chart, chart.positions[p.key].lon), !!(chart.retro && chart.retro[p.key]));
@@ -1283,7 +1283,7 @@
         $("aspectWrap").innerHTML =
           "<table class='chart-table'><thead><tr><th>Planet</th><th></th><th>Planet</th><th>Aspect</th><th>Orb</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
         $("aspectCards").innerHTML = aspects.map(function (a) {
-          return "<div class='placement-card'><div class='pc-head'><span class='pc-name'>" + a.a.glyph + " " + a.a.name + " " + a.type.glyph + " " + a.b.glyph + " " + a.b.name + "</span></div><div class='pc-meta'>" + a.type.name + " · orb " + a.orb.toFixed(1) + "°</div></div>";
+          return "<div class='placement-card'><div class='pc-head'><span class='pc-name'>" + a.a.glyph + " " + a.a.name + " " + a.type.glyph + " " + a.b.glyph + " " + a.b.name + "</span></div><div class='pc-meta'>" + a.type.name + " | orb " + a.orb.toFixed(1) + "°</div></div>";
         }).join("");
         return aspects;
       }
@@ -1296,7 +1296,7 @@
         renderPlacements(chart);
         var inp = chart.input;
         var meta = "Cast for " + inp.dateText + (inp.timeKnown ? ", " + inp.timeText : " (time unknown — cast for noon)")
-          + " · " + inp.placeText + " · " + (chart.cusps ? (inp.system === "whole" ? "Whole Sign houses" : "Placidus houses") : "houses need a birth time");
+          + " | " + inp.placeText + " | " + (chart.cusps ? (inp.system === "whole" ? "Whole Sign houses" : "Placidus houses") : "houses need a birth time");
         $("chartMeta").textContent = meta;
         $("houseToggleRow").style.display = chart.cusps ? "" : "none";
         $("houseNote").style.display = chart.cusps ? "" : "none";
@@ -1520,7 +1520,7 @@
           var parts = ["Notes on my birth chart reading — SPELL Apothecary", ""];
           notes.forEach(function (note) {
             parts.push(note.title || "Untitled note");
-            parts.push(note.when + (note.context ? " · " + note.context : ""));
+            parts.push(note.when + (note.context ? " | " + note.context : ""));
             parts.push(note.body);
             parts.push("");
           });
