@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Free Birth Chart Calculator | Natal Chart &amp; Big Three — SPELL Apothecary</title>
+    <meta name="description" content="Cast your free birth chart in full: Sun, Moon, and Rising signs, every planet, house, and aspect. A real natal chart calculator — no email, and your birth details never leave your device." />
+    <meta name="keywords" content="birth chart calculator, free birth chart, natal chart calculator, natal chart, big three, sun moon rising, rising sign calculator, astrology chart calculator, whole sign houses, placidus, birth chart houses and aspects, free astrology chart" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://thespellapothecary.com/pages/birth-chart" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SPELL Apothecary" />
+    <meta property="og:title" content="Free Birth Chart Calculator — Your Natal Chart, Cast in Full" />
+    <meta property="og:description" content="Your Big Three first, then the full chart: every planet, every house, the aspects between them. Free, no email, nothing leaves your device." />
+    <meta property="og:url" content="https://thespellapothecary.com/pages/birth-chart" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free Birth Chart Calculator — SPELL Apothecary" />
+    <meta name="twitter:description" content="Cast your natal chart in full: Sun, Moon, Rising, every planet, house, and aspect. Free, no email required." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "SPELL Apothecary Birth Chart Calculator",
+          "url": "https://thespellapothecary.com/pages/birth-chart",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Any",
+          "description": "A free birth chart (natal chart) calculator. Enter your birth date, time, and place to cast your full natal chart: Sun, Moon, and Rising signs (your Big Three), every planet, house, and aspect. Whole Sign houses by default, as CHANI uses, with a Placidus option. No email required; all calculations run in your browser and your birth details are never sent anywhere.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@type": "Organization", "name": "SPELL Apothecary", "url": "https://thespellapothecary.com" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a birth chart?",
+              "acceptedAnswer": { "@type": "Answer", "text": "A birth chart, or natal chart, is a map of the sky at the exact moment and place you were born: where the Sun, Moon, and planets sat in the zodiac, which houses they fell in, and the aspects between them. It is the foundation of Western astrology." }
+            },
+            {
+              "@type": "Question",
+              "name": "What do I need to calculate my birth chart?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Three facts: your birth date, birth time, and birth place. Birth time matters most for your Rising sign and houses, which shift about a degree every four minutes. If you do not know your birth time, the calculator casts a noon chart and shows everything that does not depend on the hour." }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the Big Three in astrology?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Your Sun sign, Moon sign, and Rising sign (Ascendant). Together they sketch your core identity, your emotional inner life, and how you meet the world. This calculator shows your Big Three first as a keepsake card, with the full chart below." }
+            },
+            {
+              "@type": "Question",
+              "name": "Whole Sign or Placidus houses — which does this calculator use?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Whole Sign houses are the default, the system CHANI uses, with Placidus available as a toggle. Whole Sign gives each house exactly one sign, starting with your Rising sign; Placidus divides houses by time and is the more common default elsewhere." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the birth chart calculator free, and is my data private?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no email required, no account. Every calculation runs in your own browser; there is no server, so your birth details are never sent anywhere or stored." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bone: #F2EFE7;
+        --paper: #FBF9F3;
+        --oat: #E6DECE;
+        --clay: #B48F6A;
+        --sage: #788872;
+        --forest: #4E5A48;
+        --mocha: #6E5543;
+        --plum: #4A2F3A;
+        --charcoal: #232323;
+        --brass: #B08A42;
+        --oxblood: #4A1018;
+        --bg: var(--bone);
+        --surface: var(--paper);
+        --surface-2: #EFE9DB;
+        --ink: #2A2723;
+        --ink-soft: #5C554B;
+        --line: #D8CFBB;
+        --accent: var(--brass);
+        --accent-ink: #7C5E22;
+        --good: var(--forest);
+        --hard: #8A3B47;
+        --soft-aspect: #788872;
+        --card-shadow: 0 18px 40px rgba(74, 47, 58, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1E1B1D;
+          --surface: #2A2529;
+          --surface-2: #332C31;
+          --ink: #EDE5D3;
+          --ink-soft: #C4BBA6;
+          --line: #4A4148;
+          --accent: #C9A45C;
+          --accent-ink: #D9BC7E;
+          --good: #A9BCA0;
+          --hard: #D08A94;
+          --soft-aspect: #93A78C;
+          --card-shadow: 0 18px 40px rgba(0,0,0,0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight: 300;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Wordmark + header ---------- */
+      .wordmark { text-align: center; padding: 34px 0 4px; }
+      .wordmark .spell {
+        font-family: "Cormorant Garamond", "Didot", serif;
+        font-weight: 600;
+        font-size: 2rem;
+        letter-spacing: 0.34em;
+        margin: 0;
+        padding-left: 0.34em;
+        color: var(--ink);
+      }
+      .wordmark .apothecary {
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.62em;
+        padding-left: 0.62em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin-top: 2px;
+      }
+      header.hero { text-align: center; padding: 26px 0 8px; }
+      header.hero h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: clamp(2.3rem, 6vw, 3.4rem);
+        line-height: 1.08;
+        margin: 0 0 10px;
+      }
+      header.hero p.lede { max-width: 620px; margin: 0 auto; color: var(--ink-soft); font-size: 1.06rem; }
+      .script-line {
+        font-family: "Parisienne", cursive;
+        font-size: 1.7rem;
+        color: var(--accent-ink);
+        margin: 14px 0 0;
+      }
+      .free-note {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 6px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: var(--surface);
+      }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 44px; }
+      h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: 1.9rem;
+        margin: 0 0 6px;
+        line-height: 1.15;
+      }
+      .subhead {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin: 0 0 8px;
+      }
+      .section-intro { color: var(--ink-soft); max-width: 680px; margin: 0 0 18px; }
+
+      /* ---------- How it works ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .step {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 16px;
+      }
+      .step .num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.5rem;
+        color: var(--accent);
+        display: block;
+        margin-bottom: 4px;
+      }
+      .step h3 { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; font-weight: 600; margin: 0 0 6px; }
+      .step p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+      /* ---------- Form ---------- */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px;
+        box-shadow: var(--card-shadow);
+      }
+      form.chart-form { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field.wide { grid-column: 1 / -1; }
+      label, .field-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      input[type="date"], input[type="time"], input[type="text"], input[type="number"], select {
+        font: inherit;
+        font-weight: 400;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+        width: 100%;
+      }
+      input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .check-row { display: flex; align-items: center; gap: 10px; min-height: 2.25rem; }
+      .check-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brass); }
+      .check-row label { letter-spacing: 0.04em; text-transform: none; font-size: 0.92rem; color: var(--ink); }
+      .hint { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+      .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      .btn-primary {
+        font: inherit;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        background: var(--plum);
+        color: #F2EFE7;
+        border: none;
+        border-radius: 999px;
+        padding: 13px 34px;
+        cursor: pointer;
+        min-height: 3rem;
+      }
+      .btn-primary:hover { background: var(--oxblood); }
+      @media (prefers-color-scheme: dark) {
+        .btn-primary { background: var(--brass); color: #232323; }
+        .btn-primary:hover { background: #C9A45C; }
+      }
+      .btn-quiet {
+        font: inherit; font-size: 0.9rem; font-weight: 400;
+        background: none; border: 1px solid var(--line); color: var(--ink);
+        border-radius: 999px; padding: 10px 20px; cursor: pointer; min-height: 2.75rem;
+      }
+      .btn-quiet:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .form-error {
+        grid-column: 1 / -1;
+        display: none;
+        background: rgba(138, 59, 71, 0.10);
+        border: 1px solid var(--hard);
+        color: var(--hard);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.92rem;
+      }
+      details.manual { grid-column: 1 / -1; }
+      details.manual summary { cursor: pointer; color: var(--accent-ink); font-size: 0.92rem; padding: 6px 0; }
+      .manual-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 10px; }
+
+      /* ---------- Results ---------- */
+      #results { display: none; }
+      #results.show { display: block; }
+      .big-three {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .bt-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 12px;
+        padding: 22px 20px;
+        text-align: center;
+        box-shadow: var(--card-shadow);
+      }
+      .bt-card .glyph { font-size: 2.6rem; line-height: 1; color: var(--accent-ink); display: block; }
+      .bt-card .role {
+        font-size: 0.7rem; font-weight: 500; letter-spacing: 0.3em;
+        text-transform: uppercase; color: var(--ink-soft); margin: 10px 0 2px;
+      }
+      .bt-card h3 { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 600; margin: 0; }
+      .bt-card .deg { color: var(--accent-ink); font-size: 0.95rem; margin: 2px 0 10px; }
+      .bt-card p.reading { font-size: 0.94rem; color: var(--ink-soft); margin: 0; text-align: left; }
+      .bt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+      .link-full {
+        font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82rem;
+        color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid var(--accent);
+        padding: 10px 2px; display: inline-block; min-height: 2.25rem;
+      }
+      .copy-status { font-size: 0.9rem; color: var(--good); }
+
+      .wheel-layout { display: grid; grid-template-columns: minmax(0, 540px) 1fr; gap: 26px; align-items: start; }
+      .wheel-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--card-shadow); }
+      .wheel-box svg { width: 100%; height: auto; display: block; }
+      .toggle-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+      .toggle-row .tlabel { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-right: 2px; }
+      .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .seg button {
+        font: inherit; font-size: 0.88rem; font-weight: 400;
+        background: var(--surface); color: var(--ink); border: none;
+        padding: 9px 18px; cursor: pointer; min-height: 2.5rem;
+      }
+      .seg button[aria-pressed="true"] { background: var(--plum); color: #F2EFE7; }
+      @media (prefers-color-scheme: dark) {
+        .seg button[aria-pressed="true"] { background: var(--brass); color: #232323; }
+      }
+      .toggle-note { font-size: 0.88rem; color: var(--ink-soft); margin: 10px 0 0; }
+
+      table.chart-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      table.chart-table th {
+        text-align: left; font-size: 0.68rem; font-weight: 500;
+        letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft);
+        padding: 8px 10px; border-bottom: 1px solid var(--line);
+      }
+      table.chart-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.chart-table tr:last-child td { border-bottom: none; }
+      .pl-glyph { font-size: 1.15rem; color: var(--accent-ink); margin-right: 8px; }
+      .stacked-cards { display: none; }
+      .placement-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px; margin-bottom: 10px;
+      }
+      .placement-card .pc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .placement-card .pc-name { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; font-weight: 600; }
+      .placement-card .pc-sign { color: var(--accent-ink); font-weight: 400; }
+      .placement-card .pc-meta { font-size: 0.88rem; color: var(--ink-soft); margin-top: 2px; }
+
+      .aspect-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; color: var(--ink-soft); margin: 4px 0 12px; }
+      .aspect-legend span b { font-weight: 500; }
+
+      /* ---------- Notes ---------- */
+      .notes-form { display: flex; flex-direction: column; gap: 14px; }
+      .notes-form textarea {
+        font: inherit; font-weight: 400; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line);
+        border-radius: 8px; padding: 11px 12px; width: 100%;
+        min-height: 7.5rem; resize: vertical; line-height: 1.55;
+      }
+      .notes-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .notes-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .notes-actions .btn-primary { padding: 11px 26px; min-height: 2.75rem; }
+      .notes-actions .btn-quiet[disabled] { opacity: 0.45; cursor: default; }
+      .notes-actions .btn-quiet[disabled]:hover { border-color: var(--line); color: var(--ink); }
+      .notes-status { font-size: 0.9rem; color: var(--good); }
+      .notes-empty { color: var(--ink-soft); font-size: 0.94rem; margin: 18px 0 0; }
+      .notes-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+      .notes-list:empty { margin-top: 0; }
+      .note-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 18px;
+      }
+      .note-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+      .note-title { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+      .note-when { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+      .note-context { font-size: 0.85rem; color: var(--accent-ink); margin: 2px 0 0; overflow-wrap: anywhere; }
+      .note-body { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .note-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .note-actions .btn-quiet { padding: 7px 16px; min-height: 2.25rem; font-size: 0.86rem; }
+      footer.page-foot {
+        margin-top: 56px; border-top: 1px solid var(--line); padding-top: 22px;
+        color: var(--ink-soft); font-size: 0.92rem;
+      }
+      footer.page-foot .script-line { font-size: 1.5rem; margin: 0 0 6px; }
+
+      @media (max-width: 860px) {
+        .steps { grid-template-columns: 1fr 1fr; }
+        form.chart-form { grid-template-columns: 1fr 1fr; }
+        .wheel-layout { grid-template-columns: 1fr; }
+        .big-three { grid-template-columns: 1fr; }
+        .manual-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .steps { grid-template-columns: 1fr; }
+        form.chart-form { grid-template-columns: 1fr; }
+        .panel { padding: 20px 16px; }
+        table.chart-table { display: none; }
+        .stacked-cards { display: block; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wordmark" aria-label="SPELL Apothecary">
+        <p class="spell">SPELL</p>
+        <p class="apothecary">Apothecary</p>
+      </div>
+
+      <header class="hero">
+        <h1>Your birth chart,<br />cast in full.</h1>
+        <p class="lede">A real natal chart — every planet, every house, the aspects between them — calculated the way astrologers have always done it: from the exact moment and place you arrived. Your Big Three appear first, as a keepsake card. The full chart is right below it.</p>
+        <p class="script-line">small rituals, everyday magic</p>
+        <div><span class="free-note">Free · No email · Nothing leaves your device</span></div>
+      </header>
+
+      <section aria-labelledby="how-h">
+        <p class="subhead">Before we begin</p>
+        <h2 id="how-h">How it works</h2>
+        <p class="section-intro">A birth chart calculator only does four jobs. Each one happens right here in your browser — there is no server, no account, and no email gate, which is why your birth details are never sent anywhere.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <h3>The form</h3>
+            <p>It collects three facts: birth date, birth time, and birth place. The place sets your latitude and time zone, so your local time can be converted to one universal moment.</p>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <h3>The engine</h3>
+            <p>For that exact moment, the calculator asks one question per planet — <em>where were you?</em> — and gets back an angle, like 214.5°, which is 4.5° into Scorpio. Real orbital math, accurate to about a hair's width on the wheel.</p>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <h3>The houses</h3>
+            <p>Your Rising sign is the sign climbing the eastern horizon at that moment — it moves about a degree every four minutes, which is why birth time matters. From it, the twelve houses are divided — here, by Whole Sign by default, the system CHANI uses.</p>
+          </div>
+          <div class="step">
+            <span class="num">4</span>
+            <h3>The wheel &amp; the words</h3>
+            <p>The wheel is drawn from those angles, and the reading is written by SPELL — Sun, Moon, and Rising in our own words, not a generic auto-reading.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="form-h">
+        <p class="subhead">Step one</p>
+        <h2 id="form-h">Cast your chart</h2>
+        <p class="section-intro">Use the birth time on your birth certificate if you have it — a few minutes either way can shift the Rising sign. If you don't know your time, check the box and we'll still cast everything the sky can tell us without it.</p>
+        <div class="panel">
+          <form class="chart-form" id="chartForm" novalidate>
+            <div class="form-error" id="formError" role="alert"></div>
+            <div class="field">
+              <label for="birthDate">Birth date</label>
+              <input type="date" id="birthDate" required min="1900-01-01" max="2100-12-31" />
+            </div>
+            <div class="field">
+              <label for="birthTime">Birth time</label>
+              <input type="time" id="birthTime" />
+            </div>
+            <div class="field">
+              <span class="field-label" id="tzLabel">Birth place</span>
+              <input type="text" id="birthPlace" list="cityList" placeholder="Start typing a city…" autocomplete="off" aria-labelledby="tzLabel" />
+              <datalist id="cityList"></datalist>
+            </div>
+            <div class="field wide">
+              <div class="check-row">
+                <input type="checkbox" id="timeUnknown" />
+                <label for="timeUnknown">I don't know my birth time</label>
+              </div>
+              <p class="hint" id="timeHint">Without a birth time we cast the chart for noon: Sun and planet signs are exact, the Moon is close, and Rising and houses are left out — they belong to the hour, not the day.</p>
+            </div>
+            <details class="manual" id="manualBox">
+              <summary>Birth place not listed? Enter coordinates instead</summary>
+              <div class="manual-grid">
+                <div class="field">
+                  <label for="manualLat">Latitude (−90 to 90)</label>
+                  <input type="number" id="manualLat" step="0.0001" placeholder="e.g. 34.0007" />
+                </div>
+                <div class="field">
+                  <label for="manualLon">Longitude (−180 to 180)</label>
+                  <input type="number" id="manualLon" step="0.0001" placeholder="e.g. −81.1799" />
+                </div>
+                <div class="field">
+                  <label for="manualTz">Time zone</label>
+                  <select id="manualTz"></select>
+                </div>
+              </div>
+              <p class="hint" style="margin-top:10px;">North and east are positive; south and west are negative. Lexington, SC is 34.0007, −81.1799.</p>
+            </details>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Cast my chart</button>
+              <span class="hint">Calculated on this device, in this tab. Nothing is stored or sent.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div id="results" aria-live="polite">
+        <section aria-labelledby="bt-h">
+          <p class="subhead">The keepsake</p>
+          <h2 id="bt-h">Your Big Three</h2>
+          <p class="section-intro" id="btIntro">The three placements astrologers reach for first: the Sun is the self you're growing into, the Moon is your inner weather, and the Rising sign is the door you walk through.</p>
+          <div class="big-three" id="bigThree"></div>
+          <div class="bt-actions">
+            <a class="link-full" href="#full-chart">See the full chart ↓</a>
+            <button type="button" class="btn-quiet" id="copyBtn">Copy my Big Three</button>
+            <span class="copy-status" id="copyStatus"></span>
+          </div>
+        </section>
+
+        <section id="full-chart" aria-labelledby="fc-h">
+          <p class="subhead">The whole sky</p>
+          <h2 id="fc-h">Your full birth chart</h2>
+          <p class="section-intro" id="chartMeta"></p>
+          <div class="toggle-row" id="houseToggleRow">
+            <span class="tlabel">House system</span>
+            <span class="seg" role="group" aria-label="House system">
+              <button type="button" id="btnWhole" aria-pressed="true">Whole Sign</button>
+              <button type="button" id="btnPlacidus" aria-pressed="false">Placidus</button>
+            </span>
+          </div>
+          <p class="toggle-note" id="houseNote">Whole Sign is the default here — it's the system CHANI uses. The older method, it gives each sign one whole house, with your Rising sign as the whole 1st house. Placidus is the more common system in modern Western astrology overall — it divides the sky by time — and it's here as a toggle if you prefer it. Same planets either way — only the house lens changes.</p>
+          <div class="wheel-layout" style="margin-top:18px;">
+            <div class="wheel-box" id="wheelBox"></div>
+            <div>
+              <div id="placementTableWrap"></div>
+              <div class="stacked-cards" id="placementCards"></div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="asp-h">
+          <p class="subhead">The conversation</p>
+          <h2 id="asp-h">Aspects</h2>
+          <p class="section-intro">Aspects are the angles planets make to each other — the conversations inside the chart. Harmonious angles tend to flow; tense ones tend to spark growth.</p>
+          <div class="aspect-legend">
+            <span><b style="color:var(--accent-ink)">☌</b> Conjunction · blends</span>
+            <span><b style="color:var(--soft-aspect)">⚹</b> Sextile · opportunity</span>
+            <span><b style="color:var(--soft-aspect)">△</b> Trine · ease</span>
+            <span><b style="color:var(--hard)">□</b> Square · tension</span>
+            <span><b style="color:var(--hard)">☍</b> Opposition · polarity</span>
+          </div>
+          <div id="aspectWrap"></div>
+          <div class="stacked-cards" id="aspectCards"></div>
+        </section>
+      </div>
+
+      <section aria-labelledby="notes-h">
+        <p class="subhead">In your own words</p>
+        <h2 id="notes-h">Notes on your reading</h2>
+        <p class="section-intro">What stood out, what you want to sit with, what you'd ask an astrologer — write it here while the chart is in front of you. If you've cast a chart above, each note is stamped with it.</p>
+        <div class="panel">
+          <div class="notes-form">
+            <div class="field">
+              <label for="noteTitle">Title <span style="letter-spacing:0.04em; text-transform:none;">(optional)</span></label>
+              <input type="text" id="noteTitle" placeholder="e.g. My Big Three, first impressions" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="noteBody">Your note</label>
+              <textarea id="noteBody" placeholder="The Moon in Gemini reading landed because…"></textarea>
+            </div>
+            <div class="notes-actions">
+              <button type="button" class="btn-primary" id="noteAddBtn">Add note</button>
+              <button type="button" class="btn-quiet" id="noteCancelBtn" hidden>Cancel edit</button>
+              <span class="hint">Notes stay in this tab — copy or download them below to keep them.</span>
+            </div>
+            <p class="notes-status" id="notesStatus" role="status"></p>
+          </div>
+          <p class="notes-empty" id="notesEmpty">No notes yet. Your first one will appear here.</p>
+          <div class="notes-list" id="notesList"></div>
+          <div class="notes-actions" style="margin-top:18px;">
+            <button type="button" class="btn-quiet" id="notesCopyBtn" disabled>Copy all notes</button>
+            <button type="button" class="btn-quiet" id="notesDownloadBtn" disabled>Download notes (.txt)</button>
+            <button type="button" class="btn-quiet" id="notesClearBtn" disabled>Clear all</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <p class="script-line">made for moments that bring you back to yourself</p>
+        <p>Positions are geocentric and calculated with standard orbital elements (the method published by Paul Schlyter, cross-checked against known ephemerides) — accurate to a few arc-minutes for most bodies, which is well within what a natal reading needs. The Moon is shown without the small topocentric (parallax) correction. House cusps use Whole Sign by default — the system CHANI uses — or Placidus, as selected. If your birth time came from family memory rather than a certificate, treat the Rising sign and house placements as approximate — the Ascendant moves about 1° every four minutes.</p>
+        <p>SPELL Apothecary · Lexington, South Carolina · Women-owned</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      /* ============================================================
+         STEP 1 — THE DATA: signs, planets, cities, readings.
+         Plain lookup tables. Nothing here calculates anything yet.
+         ============================================================ */
+      var SIGNS = [
+        { name: "Aries",       glyph: "♈", element: "Fire"  },
+        { name: "Taurus",      glyph: "♉", element: "Earth" },
+        { name: "Gemini",      glyph: "♊", element: "Air"   },
+        { name: "Cancer",      glyph: "♋", element: "Water" },
+        { name: "Leo",         glyph: "♌", element: "Fire"  },
+        { name: "Virgo",       glyph: "♍", element: "Earth" },
+        { name: "Libra",       glyph: "♎", element: "Air"   },
+        { name: "Scorpio",     glyph: "♏", element: "Water" },
+        { name: "Sagittarius", glyph: "♐", element: "Fire"  },
+        { name: "Capricorn",   glyph: "♑", element: "Earth" },
+        { name: "Aquarius",    glyph: "♒", element: "Air"   },
+        { name: "Pisces",      glyph: "♓", element: "Water" }
+      ];
+
+      /* SPELL's own Big Three readings — written for this page, one per sign per placement. */
+      var READINGS = {
+        sun: {
+          "Aries": "You come alive at the beginning of things — first steps, honest sparks, the courage to start before you feel ready.",
+          "Taurus": "Your light is steady and sensory. You build a life that feels good to live in, one unhurried, well-made thing at a time.",
+          "Gemini": "You're here to stay curious — collecting questions, stories, and connections, and letting your mind change as it learns.",
+          "Cancer": "Your strength is shelter. You make people and places feel held, and your tenderness is a form of leadership.",
+          "Leo": "You shine by being fully yourself. Warmth, play, and creative pride are not extras for you — they're the point.",
+          "Virgo": "Your gift is devotion to the details. You turn care into craft, and make everyday life work a little more beautifully.",
+          "Libra": "You're here for harmony with a backbone — beauty, fairness, and relationships that feel like a meeting of equals.",
+          "Scorpio": "Your light runs deep. You're built for truth, transformation, and the kind of honesty that changes a room.",
+          "Sagittarius": "You're here to follow the horizon — learning, wandering, and telling the truth as you find it, out loud.",
+          "Capricorn": "You build things that last. Your ambition is quiet, patient, and aimed at a life that means something.",
+          "Aquarius": "You're here to do it differently. Your originality is a service, meant to make the future more humane.",
+          "Pisces": "Your light is permeable. Imagination, compassion, and dreams are real tools in your hands, not escapes."
+        },
+        moon: {
+          "Aries": "You refuel through movement and momentum — a walk, a fresh start, one small brave act settles your whole system.",
+          "Taurus": "You settle through the senses: good food, soft fabric, familiar ground. Slowness is your medicine.",
+          "Gemini": "You process by talking and wondering. A good conversation is how your feelings find their shape.",
+          "Cancer": "You need a nest. Home, history, and people who feel like family restore you more than anything new.",
+          "Leo": "You recharge by being seen and celebrated. Let yourself be adored a little — it isn't vanity, it's fuel.",
+          "Virgo": "Order calms you: a cleared counter, a finished list, a small system quietly working in your favor.",
+          "Libra": "Beauty and balance soothe you. A harmonious room and an unhurried evening can reset your whole mood.",
+          "Scorpio": "You restore in private, and in depth — solitude, intensity, and one trusted person who gets the unedited version.",
+          "Sagittarius": "You need room to roam. A new view, a long drive, a plan for somewhere else keeps your spirits lit.",
+          "Capricorn": "You feel safest with a plan. Progress you can point to is what lets your nervous system exhale.",
+          "Aquarius": "You recharge at a slight distance — friends, ideas, and causes bigger than the day remind you who you are.",
+          "Pisces": "You restore through softness — music, water, sleep, and daydreaming are how you come back to yourself."
+        },
+        rising: {
+          "Aries": "You meet the world head-on — direct, warm, quick to begin. People sense your spark before you say a word.",
+          "Taurus": "You arrive calm and grounded — unhurried, sensory, and quietly immovable once you've chosen your ground.",
+          "Gemini": "You enter through conversation — bright, quick, and curious. People meet your mind first.",
+          "Cancer": "You approach gently. People feel your care early; your guardedness is simply good discernment.",
+          "Leo": "You walk in with warmth and presence — generous, expressive, and naturally at the center of the room's light.",
+          "Virgo": "You arrive observant and precise — helpful before you're flashy, and trusted for exactly that reason.",
+          "Libra": "You meet people with grace — diplomatic, well-composed, and skilled at making everyone feel included.",
+          "Scorpio": "You enter quietly and read the room first. Your intensity is felt before it's understood.",
+          "Sagittarius": "You arrive like an open road — candid, funny, and already halfway to the next idea.",
+          "Capricorn": "You present composed and capable. People read competence first; your dry humor is the reward for staying.",
+          "Aquarius": "You show up unmistakably yourself — original, friendly, and a half-step ahead of the room.",
+          "Pisces": "You enter softly — dreamy, kind-eyed, hard to pin down. People project a little magic onto you."
+        }
+      };
+
+      /* Birth places: name, latitude, longitude, IANA time zone.
+         The time zone name is what lets us convert local birth time to UTC
+         correctly for any date, daylight saving included. */
+      var CITIES = [
+        ["Lexington, South Carolina, USA", 34.0007, -81.1799, "America/New_York"],
+        ["Columbia, South Carolina, USA", 34.0007, -81.0348, "America/New_York"],
+        ["Charleston, South Carolina, USA", 32.7765, -79.9311, "America/New_York"],
+        ["Greenville, South Carolina, USA", 34.8526, -82.3940, "America/New_York"],
+        ["Charlotte, North Carolina, USA", 35.2271, -80.8431, "America/New_York"],
+        ["Raleigh, North Carolina, USA", 35.7796, -78.6382, "America/New_York"],
+        ["Asheville, North Carolina, USA", 35.5951, -82.3215, "America/New_York"],
+        ["Atlanta, Georgia, USA", 33.7490, -84.3880, "America/New_York"],
+        ["Savannah, Georgia, USA", 32.0809, -81.0912, "America/New_York"],
+        ["New York, New York, USA", 40.7128, -74.0060, "America/New_York"],
+        ["Boston, Massachusetts, USA", 42.3601, -71.0589, "America/New_York"],
+        ["Philadelphia, Pennsylvania, USA", 39.9526, -75.1652, "America/New_York"],
+        ["Pittsburgh, Pennsylvania, USA", 40.4406, -79.9959, "America/New_York"],
+        ["Washington, DC, USA", 38.9072, -77.0369, "America/New_York"],
+        ["Richmond, Virginia, USA", 37.5407, -77.4360, "America/New_York"],
+        ["Miami, Florida, USA", 25.7617, -80.1918, "America/New_York"],
+        ["Orlando, Florida, USA", 28.5383, -81.3792, "America/New_York"],
+        ["Tampa, Florida, USA", 27.9506, -82.4572, "America/New_York"],
+        ["Jacksonville, Florida, USA", 30.3322, -81.6557, "America/New_York"],
+        ["Chicago, Illinois, USA", 41.8781, -87.6298, "America/Chicago"],
+        ["Nashville, Tennessee, USA", 36.1627, -86.7816, "America/Chicago"],
+        ["Memphis, Tennessee, USA", 35.1495, -90.0490, "America/Chicago"],
+        ["New Orleans, Louisiana, USA", 29.9511, -90.0715, "America/Chicago"],
+        ["St. Louis, Missouri, USA", 38.6270, -90.1994, "America/Chicago"],
+        ["Kansas City, Missouri, USA", 39.0997, -94.5786, "America/Chicago"],
+        ["Dallas, Texas, USA", 32.7767, -96.7970, "America/Chicago"],
+        ["Houston, Texas, USA", 29.7604, -95.3698, "America/Chicago"],
+        ["Austin, Texas, USA", 30.2672, -97.7431, "America/Chicago"],
+        ["San Antonio, Texas, USA", 29.4241, -98.4936, "America/Chicago"],
+        ["Minneapolis, Minnesota, USA", 44.9778, -93.2650, "America/Chicago"],
+        ["Denver, Colorado, USA", 39.7392, -104.9903, "America/Denver"],
+        ["Phoenix, Arizona, USA", 33.4484, -112.0740, "America/Phoenix"],
+        ["Salt Lake City, Utah, USA", 40.7608, -111.8910, "America/Denver"],
+        ["Albuquerque, New Mexico, USA", 35.0844, -106.6504, "America/Denver"],
+        ["Los Angeles, California, USA", 34.0522, -118.2437, "America/Los_Angeles"],
+        ["San Francisco, California, USA", 37.7749, -122.4194, "America/Los_Angeles"],
+        ["San Diego, California, USA", 32.7157, -117.1611, "America/Los_Angeles"],
+        ["Sacramento, California, USA", 38.5816, -121.4944, "America/Los_Angeles"],
+        ["Portland, Oregon, USA", 45.5152, -122.6784, "America/Los_Angeles"],
+        ["Seattle, Washington, USA", 47.6062, -122.3321, "America/Los_Angeles"],
+        ["Las Vegas, Nevada, USA", 36.1699, -115.1398, "America/Los_Angeles"],
+        ["Anchorage, Alaska, USA", 61.2181, -149.9003, "America/Anchorage"],
+        ["Honolulu, Hawaii, USA", 21.3099, -157.8581, "Pacific/Honolulu"],
+        ["Toronto, Ontario, Canada", 43.6532, -79.3832, "America/Toronto"],
+        ["Vancouver, British Columbia, Canada", 49.2827, -123.1207, "America/Vancouver"],
+        ["Montreal, Quebec, Canada", 45.5017, -73.5673, "America/Toronto"],
+        ["Mexico City, Mexico", 19.4326, -99.1332, "America/Mexico_City"],
+        ["London, United Kingdom", 51.5074, -0.1278, "Europe/London"],
+        ["Paris, France", 48.8566, 2.3522, "Europe/Paris"],
+        ["Berlin, Germany", 52.5200, 13.4050, "Europe/Berlin"],
+        ["Madrid, Spain", 40.4168, -3.7038, "Europe/Madrid"],
+        ["Rome, Italy", 41.9028, 12.4964, "Europe/Rome"],
+        ["Amsterdam, Netherlands", 52.3676, 4.9041, "Europe/Amsterdam"],
+        ["Dublin, Ireland", 53.3498, -6.2603, "Europe/Dublin"],
+        ["Stockholm, Sweden", 59.3294, 18.0686, "Europe/Stockholm"],
+        ["Athens, Greece", 37.9838, 23.7275, "Europe/Athens"],
+        ["Moscow, Russia", 55.7558, 37.6173, "Europe/Moscow"],
+        ["Mumbai, India", 19.0760, 72.8777, "Asia/Kolkata"],
+        ["Delhi, India", 28.6139, 77.2090, "Asia/Kolkata"],
+        ["Singapore", 1.3521, 103.8198, "Asia/Singapore"],
+        ["Hong Kong", 22.3193, 114.1694, "Asia/Hong_Kong"],
+        ["Tokyo, Japan", 35.6762, 139.6503, "Asia/Tokyo"],
+        ["Seoul, South Korea", 37.5665, 126.9780, "Asia/Seoul"],
+        ["Sydney, Australia", -33.8688, 151.2093, "Australia/Sydney"],
+        ["Melbourne, Australia", -37.8136, 144.9631, "Australia/Melbourne"],
+        ["Auckland, New Zealand", -36.8485, 174.7633, "Pacific/Auckland"],
+        ["Cairo, Egypt", 30.0444, 31.2357, "Africa/Cairo"],
+        ["Johannesburg, South Africa", -26.2041, 28.0473, "Africa/Johannesburg"],
+        ["Lagos, Nigeria", 6.5244, 3.3792, "Africa/Lagos"],
+        ["São Paulo, Brazil", -23.5505, -46.6333, "America/Sao_Paulo"],
+        ["Buenos Aires, Argentina", -34.6037, -58.3816, "America/Argentina/Buenos_Aires"],
+        ["Santiago, Chile", -33.4489, -70.6693, "America/Santiago"],
+        ["Lima, Peru", -12.0464, -77.0428, "America/Lima"],
+        ["Reykjavik, Iceland", 64.1466, -21.9426, "Atlantic/Reykjavik"],
+        ["Jerusalem, Israel", 31.7683, 35.2137, "Asia/Jerusalem"],
+        ["Dubai, UAE", 25.2048, 55.2708, "Asia/Dubai"],
+        ["Bangkok, Thailand", 13.7563, 100.5018, "Asia/Bangkok"],
+        ["Jakarta, Indonesia", -6.2088, 106.8456, "Asia/Jakarta"],
+        ["Manila, Philippines", 14.5995, 120.9842, "Asia/Manila"]
+      ];
+    </script>
+    <script>
+      "use strict";
+      /* ============================================================
+         STEP 2 — THE ENGINE.
+         Orbital elements (Paul Schlyter's method): for a given day
+         number d (days since 2000 Jan 0.0), each body has six numbers
+         describing its orbit. From them we solve for its position,
+         convert heliocentric -> geocentric, and read off the ecliptic
+         longitude: the angle that says "14° Scorpio".
+         ============================================================ */
+      var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+      function rev(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+      function sind(x) { return Math.sin(x * D2R); }
+      function cosd(x) { return Math.cos(x * D2R); }
+      function tand(x) { return Math.tan(x * D2R); }
+      function atan2d(y, x) { return Math.atan2(y, x) * R2D; }
+      function asind(x) { return Math.asin(x) * R2D; }
+
+      /* Day number for a UTC instant, Schlyter's convention
+         (day 0.0 = 1999 Dec 31.0), via Meeus's Julian-day formula. */
+      function dayNumber(utcMs) {
+        var t = new Date(utcMs);
+        var Y = t.getUTCFullYear(), M = t.getUTCMonth() + 1, D = t.getUTCDate();
+        var ut = t.getUTCHours() + t.getUTCMinutes() / 60 + t.getUTCSeconds() / 3600;
+        if (M <= 2) { Y -= 1; M += 12; }
+        var A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+        var jd = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + D + B - 1524.5 + ut / 24;
+        return jd - 2451543.5;
+      }
+
+      var ELEMENTS = {
+        sun:     function (d) { return { N: 0, i: 0, w: 282.9404 + 4.70935e-5 * d, a: 1.000000, e: 0.016709 - 1.151e-9 * d, M: 356.0470 + 0.9856002585 * d }; },
+        moon:    function (d) { return { N: 125.1228 - 0.0529538083 * d, i: 5.1454, w: 318.0634 + 0.1643573223 * d, a: 60.2666, e: 0.054900, M: 115.3654 + 13.0649929509 * d }; },
+        mercury: function (d) { return { N: 48.3313 + 3.24587e-5 * d, i: 7.0047 + 5.00e-8 * d, w: 29.1241 + 1.01444e-5 * d, a: 0.387098, e: 0.205635 + 5.59e-10 * d, M: 168.6562 + 4.0923344368 * d }; },
+        venus:   function (d) { return { N: 76.6799 + 2.46590e-5 * d, i: 3.3946 + 2.75e-8 * d, w: 54.8910 + 1.38374e-5 * d, a: 0.723330, e: 0.006773 - 1.302e-9 * d, M: 48.0052 + 1.6021302244 * d }; },
+        mars:    function (d) { return { N: 49.5574 + 2.11081e-5 * d, i: 1.8497 + 1.78e-8 * d, w: 286.5016 + 2.92961e-5 * d, a: 1.523688, e: 0.093405 + 2.516e-9 * d, M: 18.6021 + 0.5240207766 * d }; },
+        jupiter: function (d) { return { N: 100.4542 + 2.76854e-5 * d, i: 1.3030 - 1.557e-7 * d, w: 273.8777 + 1.64505e-5 * d, a: 5.20256, e: 0.048498 + 4.469e-9 * d, M: 19.8950 + 0.0830853001 * d }; },
+        saturn:  function (d) { return { N: 113.6634 + 2.38980e-5 * d, i: 2.4886 - 1.081e-7 * d, w: 339.3939 + 2.97661e-5 * d, a: 9.55475, e: 0.055546 - 9.499e-9 * d, M: 316.9670 + 0.0334442282 * d }; },
+        uranus:  function (d) { return { N: 74.0005 + 1.3978e-5 * d, i: 0.7733 + 1.9e-8 * d, w: 96.6612 + 3.0565e-5 * d, a: 19.18171 - 1.55e-8 * d, e: 0.047318 + 7.45e-9 * d, M: 142.5905 + 0.011725806 * d }; },
+        neptune: function (d) { return { N: 131.7806 + 3.0173e-5 * d, i: 1.7700 - 2.55e-7 * d, w: 272.8461 - 6.027e-6 * d, a: 30.05826 + 3.313e-8 * d, e: 0.008606 + 2.15e-9 * d, M: 256.2280 + 0.005995147 * d }; }
+      };
+
+      /* Solve Kepler's equation for the eccentric anomaly, then give
+         heliocentric ecliptic rectangular coordinates (x, y, z). */
+      function helioXYZ(el) {
+        var M = rev(el.M), e = el.e;
+        var E = M + R2D * e * sind(M) * (1 + e * cosd(M));
+        for (var k = 0; k < 8; k++) {
+          E = E - (E - R2D * e * sind(E) - M) / (1 - e * cosd(E));
+        }
+        var xv = el.a * (cosd(E) - e);
+        var yv = el.a * (Math.sqrt(1 - e * e) * sind(E));
+        var v = atan2d(yv, xv), r = Math.sqrt(xv * xv + yv * yv);
+        var xh = r * (cosd(el.N) * cosd(v + el.w) - sind(el.N) * sind(v + el.w) * cosd(el.i));
+        var yh = r * (sind(el.N) * cosd(v + el.w) + cosd(el.N) * sind(v + el.w) * cosd(el.i));
+        var zh = r * (sind(v + el.w) * sind(el.i));
+        return { x: xh, y: yh, z: zh, lon: rev(atan2d(yh, xh)), lat: atan2d(zh, Math.sqrt(xh * xh + yh * yh)), r: r };
+      }
+
+      function sunLonLat(d) {
+        var el = ELEMENTS.sun(d);
+        var M = rev(el.M);
+        var w = el.w, e = el.e;
+        var E = M + R2D * e * sind(M) * (1 + e * cosd(M));
+        var xv = cosd(E) - e, yv = Math.sqrt(1 - e * e) * sind(E);
+        var v = atan2d(yv, xv), r = Math.sqrt(xv * xv + yv * yv);
+        var lon = rev(v + w);
+        /* Equation of centre correction is already inside v; add nothing else. */
+        return { lon: lon, lat: 0, x: r * cosd(lon), y: r * sind(lon), z: 0, Ms: M, ws: w };
+      }
+
+      /* Geocentric ecliptic longitude/latitude for one body. */
+      function planetLonLat(key, d, sunPos) {
+        if (key === "sun") { var s = sunLonLat(d); return { lon: s.lon, lat: 0 }; }
+        if (key === "pluto") return plutoLonLat(d);
+        var el = ELEMENTS[key](d);
+        if (key === "moon") {
+          var mh = helioXYZ(el); /* Moon elements are already geocentric */
+          var lon = mh.lon, lat = mh.lat;
+          /* The Moon's major perturbation terms (Schlyter). */
+          var Ms = sunPos.Ms, Mm = rev(el.M);
+          var Nm = el.N, ws = sunPos.ws;
+          var Lm = rev(Nm + el.w + Mm);        /* Moon mean longitude */
+          var Ls = rev(Ms + ws);               /* Sun mean longitude */
+          var D = rev(Lm - Ls);                /* mean elongation */
+          var F = rev(Lm - Nm);                /* argument of latitude */
+          lon += -1.274 * sind(Mm - 2 * D) + 0.658 * sind(2 * D) - 0.186 * sind(Ms)
+                 - 0.059 * sind(2 * Mm - 2 * D) - 0.057 * sind(Mm - 2 * D + Ms)
+                 + 0.053 * sind(Mm + 2 * D) + 0.046 * sind(2 * D - Ms)
+                 + 0.041 * sind(Mm - Ms) - 0.035 * sind(D) - 0.031 * sind(Mm + Ms)
+                 - 0.015 * sind(2 * F - 2 * D) + 0.011 * sind(Mm - 4 * D);
+          lat += -0.173 * sind(F - 2 * D) - 0.055 * sind(Mm - F - 2 * D)
+                 - 0.046 * sind(Mm + F - 2 * D) + 0.033 * sind(F + 2 * D)
+                 + 0.017 * sind(2 * Mm + F);
+          return { lon: rev(lon), lat: lat };
+        }
+        var h = helioXYZ(el);
+        var xs = sunPos.x, ys = sunPos.y;
+        var xg = h.x + xs, yg = h.y + ys, zg = h.z;
+        var lonG = rev(atan2d(yg, xg)), latG = atan2d(zg, Math.sqrt(xg * xg + yg * yg));
+        /* Perturbations for the outer giants (Schlyter). */
+        var Mj = rev(ELEMENTS.jupiter(d).M), Msa = rev(ELEMENTS.saturn(d).M), Mu = rev(ELEMENTS.uranus(d).M);
+        if (key === "jupiter") {
+          lonG += -0.332 * sind(2 * Mj - 5 * Msa - 67.6) - 0.056 * sind(2 * Mj - 2 * Msa + 21)
+                  + 0.042 * sind(3 * Mj - 5 * Msa + 21) - 0.036 * sind(Mj - 2 * Msa)
+                  + 0.022 * cosd(Mj - Msa) + 0.023 * sind(2 * Mj - 3 * Msa + 52)
+                  - 0.016 * sind(Mj - 5 * Msa - 69);
+        } else if (key === "saturn") {
+          lonG += 0.812 * sind(2 * Mj - 5 * Msa - 67.6) - 0.229 * cosd(2 * Mj - 4 * Msa - 2)
+                  + 0.119 * sind(Mj - 2 * Msa - 3) + 0.046 * sind(2 * Mj - 6 * Msa - 69)
+                  + 0.014 * sind(Mj - 3 * Msa + 32);
+          latG += -0.020 * cosd(2 * Mj - 4 * Msa - 2) + 0.018 * sind(2 * Mj - 6 * Msa - 49);
+        } else if (key === "uranus") {
+          lonG += 0.040 * sind(Msa - 2 * Mu + 6) + 0.035 * sind(Msa - 3 * Mu + 33)
+                  - 0.015 * sind(Mj - Mu + 20);
+        }
+        return { lon: rev(lonG), lat: latG };
+      }
+
+      function plutoLonLat(d) {
+        var P = 238.9508 + 0.00400703 * d;
+        var lon = 238.9508 + 0.00400703 * d
+          - 19.799 * sind(P) + 19.848 * cosd(P) + 0.897 * sind(2 * P) - 4.956 * cosd(2 * P)
+          + 0.610 * sind(3 * P) + 1.211 * cosd(3 * P) - 0.341 * sind(4 * P) - 0.190 * cosd(4 * P)
+          + 0.128 * sind(5 * P) - 0.034 * cosd(5 * P) - 0.038 * sind(6 * P) + 0.031 * cosd(6 * P);
+        var lat = -3.9082 - 5.453 * sind(P) - 14.975 * cosd(P) + 3.527 * sind(2 * P) + 1.673 * cosd(2 * P)
+          - 1.051 * sind(3 * P) + 0.328 * cosd(3 * P) + 0.179 * sind(4 * P) - 0.292 * cosd(4 * P)
+          + 0.019 * sind(5 * P) + 0.100 * cosd(5 * P) - 0.031 * sind(6 * P) - 0.026 * cosd(6 * P);
+        return { lon: rev(lon), lat: lat };
+      }
+
+      /* Mean lunar node. */
+      function nodeLon(d) { return rev(125.1228 - 0.0529538083 * d); }
+
+      /* ============================================================
+         STEP 3 — THE HOUSES.
+         Sidereal time turns the universal moment + your longitude
+         into the local sky. From it: Midheaven, Ascendant, cusps.
+         ============================================================ */
+      function computeAngles(utcMs, lat, lonEast) {
+        var d = dayNumber(utcMs);
+        var sun = sunLonLat(d);
+        var gmst0 = rev(sun.Ms + sun.ws + 180) / 15; /* hours */
+        var t = new Date(utcMs);
+        var ut = t.getUTCHours() + t.getUTCMinutes() / 60 + t.getUTCSeconds() / 3600;
+        var lst = rev((gmst0 + ut + lonEast / 15) * 15); /* degrees */
+        var ramc = lst;
+        var eps = 23.4393 - 3.563e-7 * d;
+        var mc = rev(atan2d(tand(ramc), cosd(eps)));
+        if (Math.abs(rev(mc - ramc)) > 90) mc = rev(mc + 180);
+        var asc = rev(atan2d(cosd(ramc), -(sind(ramc) * cosd(eps) + tand(lat) * sind(eps))));
+        return { lst: lst, ramc: ramc, eps: eps, mc: mc, asc: asc };
+      }
+
+      /* Ecliptic longitude whose hour angle equals a chosen fraction
+         of its semi-arc — the definition of a Placidus cusp. Solved
+         by scan + bisection inside the correct quadrant. */
+      function placidusCusp(ramc, lat, eps, kind) {
+        function hourAngle(lonDeg) {
+          var ra = rev(atan2d(sind(lonDeg) * cosd(eps), cosd(lonDeg)));
+          var h = rev(ramc - ra); if (h > 180) h -= 360;
+          return h;
+        }
+        function target(lonDeg) {
+          var decl = asind(sind(eps) * sind(lonDeg));
+          var cosSA = -tand(lat) * tand(decl);
+          cosSA = Math.max(-1, Math.min(1, cosSA));
+          var sa = Math.acos(cosSA) * R2D; /* semi-diurnal arc, degrees */
+          var nsa = 180 - sa;
+          switch (kind) {
+            case 11: return -sa / 3;
+            case 12: return -2 * sa / 3;
+            case 2:  return -(sa + nsa / 3);
+            case 3:  return -(sa + 2 * nsa / 3);
+          }
+          return 0;
+        }
+        function f(lonDeg) { return hourAngle(lonDeg) - target(lonDeg); }
+        /* Quadrants (ecliptic longitude ranges) for each cusp. */
+        var mcLon = rev(atan2d(tand(ramc), cosd(eps)));
+        if (Math.abs(rev(mcLon - ramc)) > 90) mcLon = rev(mcLon + 180);
+        var ascLon = rev(atan2d(cosd(ramc), -(sind(ramc) * cosd(eps) + tand(lat) * sind(eps))));
+        var start, end;
+        if (kind === 11 || kind === 12) { start = mcLon; end = ascLon; }
+        else { start = ascLon; end = rev(mcLon + 180); }
+        var span = rev(end - start); if (span === 0) span = 360;
+        var prevLon = start, prevF = f(start);
+        for (var s = 1; s <= 360; s++) {
+          var lonDeg = start + span * s / 360;
+          var fv = f(rev(lonDeg));
+          if (prevF === 0) return rev(prevLon);
+          if ((prevF < 0 && fv >= 0) || (prevF > 0 && fv <= 0)) {
+            var lo = prevLon, hi = lonDeg, flo = prevF;
+            for (var it = 0; it < 50; it++) {
+              var mid = (lo + hi) / 2, fm = f(rev(mid));
+              if ((flo < 0 && fm < 0) || (flo > 0 && fm > 0)) { lo = mid; flo = fm; } else { hi = mid; }
+            }
+            return rev((lo + hi) / 2);
+          }
+          prevLon = lonDeg; prevF = fv;
+        }
+        return null; /* circumpolar — caller falls back */
+      }
+
+      function computeCusps(angles, lat, system) {
+        var asc = angles.asc, mc = angles.mc;
+        var cusps = new Array(13);
+        if (system === "whole") {
+          var startSign = Math.floor(asc / 30) * 30;
+          for (var h = 1; h <= 12; h++) cusps[h] = rev(startSign + (h - 1) * 30);
+          return cusps;
+        }
+        cusps[1] = asc; cusps[10] = mc;
+        cusps[4] = rev(mc + 180); cusps[7] = rev(asc + 180);
+        var kinds = [11, 12, 2, 3];
+        var got = {};
+        for (var i = 0; i < kinds.length; i++) {
+          var c = placidusCusp(angles.ramc, lat, angles.eps, kinds[i]);
+          got[kinds[i]] = c;
+        }
+        if (got[11] === null || got[12] === null || got[2] === null || got[3] === null) {
+          /* High-latitude fallback: equal houses from the Ascendant. */
+          for (var e = 1; e <= 12; e++) cusps[e] = rev(asc + (e - 1) * 30);
+          return cusps;
+        }
+        cusps[11] = got[11]; cusps[12] = got[12]; cusps[2] = got[2]; cusps[3] = got[3];
+        cusps[5] = rev(cusps[11] + 180); cusps[6] = rev(cusps[12] + 180);
+        cusps[8] = rev(cusps[2] + 180); cusps[9] = rev(cusps[3] + 180);
+        return cusps;
+      }
+
+      function houseOf(lonDeg, cusps) {
+        for (var h = 1; h <= 12; h++) {
+          var a = cusps[h], b = cusps[h === 12 ? 1 : h + 1];
+          var span = rev(b - a), off = rev(lonDeg - a);
+          if (off < span || span === 0) return h;
+        }
+        return 12;
+      }
+
+      /* ============================================================
+         STEP 4 — READING HELPERS.
+         ============================================================ */
+      var PLANETS = [
+        { key: "sun",     name: "Sun",     glyph: "☉" },
+        { key: "moon",    name: "Moon",    glyph: "☽" },
+        { key: "mercury", name: "Mercury", glyph: "☿" },
+        { key: "venus",   name: "Venus",   glyph: "♀" },
+        { key: "mars",    name: "Mars",    glyph: "♂" },
+        { key: "jupiter", name: "Jupiter", glyph: "♃" },
+        { key: "saturn",  name: "Saturn",  glyph: "♄" },
+        { key: "uranus",  name: "Uranus",  glyph: "♅" },
+        { key: "neptune", name: "Neptune", glyph: "♆" },
+        { key: "pluto",   name: "Pluto",   glyph: "♇" },
+        { key: "node",    name: "North Node", glyph: "☊" }
+      ];
+      function signOf(lonDeg) { return SIGNS[Math.floor(rev(lonDeg) / 30)]; }
+      function fmtDeg(lonDeg) {
+        var within = rev(lonDeg) % 30;
+        var deg = Math.floor(within);
+        var min = Math.floor((within - deg) * 60);
+        return deg + "°" + (min < 10 ? "0" : "") + min + "′";
+      }
+      function fmtPlace(lonDeg) { return fmtDeg(lonDeg) + " " + signOf(lonDeg).name; }
+
+      var ASPECT_TYPES = [
+        { name: "Conjunction", glyph: "☌", angle: 0,   orb: 8, kind: "blend" },
+        { name: "Sextile",     glyph: "⚹", angle: 60,  orb: 5, kind: "soft" },
+        { name: "Square",      glyph: "□", angle: 90,  orb: 7, kind: "hard" },
+        { name: "Trine",       glyph: "△", angle: 120, orb: 8, kind: "soft" },
+        { name: "Opposition",  glyph: "☍", angle: 180, orb: 8, kind: "hard" }
+      ];
+      function findAspects(points) {
+        var out = [];
+        for (var i = 0; i < points.length; i++) {
+          for (var j = i + 1; j < points.length; j++) {
+            var diff = Math.abs(rev(points[i].lon - points[j].lon));
+            if (diff > 180) diff = 360 - diff;
+            for (var a = 0; a < ASPECT_TYPES.length; a++) {
+              var t = ASPECT_TYPES[a];
+              var orb = Math.abs(diff - t.angle);
+              if (orb <= t.orb) {
+                out.push({ a: points[i], b: points[j], type: t, orb: orb });
+                break;
+              }
+            }
+          }
+        }
+        out.sort(function (x, y) { return x.orb - y.orb; });
+        return out;
+      }
+    </script>
+    <script>
+      "use strict";
+      /* ============================================================
+         STEP 5 — THE FORM WIRING + THE WHEEL.
+         Convert local birth time to UTC using the place's IANA zone,
+         run the engine, then draw and write everything out.
+         ============================================================ */
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* Populate the city datalist + manual time-zone select. */
+      (function initForm() {
+        var dl = $("cityList");
+        CITIES.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c[0];
+          dl.appendChild(o);
+        });
+        var zones = [];
+        CITIES.forEach(function (c) { if (zones.indexOf(c[3]) === -1) zones.push(c[3]); });
+        zones.sort();
+        var sel = $("manualTz");
+        zones.forEach(function (z) {
+          var o = document.createElement("option");
+          o.value = z; o.textContent = z.replace(/_/g, " ");
+          sel.appendChild(o);
+        });
+        sel.value = "America/New_York";
+      })();
+
+      /* Milliseconds that `tz` is ahead of UTC at instant utcMs. */
+      function tzOffsetMs(tz, utcMs) {
+        var dtf = new Intl.DateTimeFormat("en-US", {
+          timeZone: tz, hourCycle: "h23",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+        var parts = {};
+        dtf.formatToParts(new Date(utcMs)).forEach(function (p) { parts[p.type] = p.value; });
+        var asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day,
+                             +parts.hour % 24, +parts.minute, +parts.second);
+        return asUTC - Math.floor(utcMs / 1000) * 1000;
+      }
+      /* Local wall-clock time in `tz` -> UTC milliseconds (iterate to settle DST). */
+      function localToUtcMs(tz, y, mo, d, h, mi) {
+        var guess = Date.UTC(y, mo - 1, d, h, mi);
+        for (var i = 0; i < 3; i++) {
+          guess = Date.UTC(y, mo - 1, d, h, mi) - tzOffsetMs(tz, guess);
+        }
+        return guess;
+      }
+
+      var state = null; /* last computed chart, kept so the house toggle can redraw */
+
+      function computeChart(input) {
+        var d = dayNumber(input.utcMs);
+        var sunPos = sunLonLat(d);
+        var positions = {};
+        PLANETS.forEach(function (p) {
+          if (p.key === "node") positions[p.key] = { lon: nodeLon(d), lat: 0 };
+          else positions[p.key] = planetLonLat(p.key, d, sunPos);
+        });
+        /* Retrograde: compare with tomorrow's position — if the
+           longitude went backwards, the planet is retrograde. */
+        var sunPos2 = sunLonLat(d + 1);
+        var retro = {};
+        PLANETS.forEach(function (p) {
+          if (p.key === "sun" || p.key === "moon") { retro[p.key] = false; return; }
+          var next = p.key === "node" ? { lon: nodeLon(d + 1) } : planetLonLat(p.key, d + 1, sunPos2);
+          var diff = rev(next.lon - positions[p.key].lon);
+          retro[p.key] = diff > 180;
+        });
+        var result = { input: input, positions: positions, retro: retro, angles: null, cusps: null };
+        if (input.timeKnown) {
+          result.angles = computeAngles(input.utcMs, input.lat, input.lon);
+          result.cusps = computeCusps(result.angles, input.lat, input.system);
+        }
+        return result;
+      }
+
+      function houseLabel(chart, lonDeg) {
+        if (!chart.cusps) return "—";
+        return "House " + houseOf(lonDeg, chart.cusps);
+      }
+
+      /* ---------- Big Three card ---------- */
+      function renderBigThree(chart) {
+        var pos = chart.positions;
+        var cards = [];
+        function card(role, glyph, lonDeg, reading, extra) {
+          var s = signOf(lonDeg);
+          return "<div class='bt-card'>"
+            + "<span class='glyph'>" + glyph + "</span>"
+            + "<p class='role'>" + role + "</p>"
+            + "<h3>" + s.name + "</h3>"
+            + "<p class='deg'>" + s.glyph + "\uFE0E " + fmtDeg(lonDeg) + (extra ? " · " + extra : "") + "</p>"
+            + "<p class='reading'>" + reading + "</p></div>";
+        }
+        var sunS = signOf(pos.sun.lon), moonS = signOf(pos.moon.lon);
+        cards.push(card("Sun · your core light", "☉", pos.sun.lon, READINGS.sun[sunS.name], chart.cusps ? houseLabel(chart, pos.sun.lon) : ""));
+        cards.push(card("Moon · your inner weather", "☽", pos.moon.lon, READINGS.moon[moonS.name], chart.cusps ? houseLabel(chart, pos.moon.lon) : ""));
+        if (chart.angles) {
+          var risS = signOf(chart.angles.asc);
+          cards.push(card("Rising · the door you walk through", risS.glyph, chart.angles.asc, READINGS.rising[risS.name], "Ascendant"));
+        } else {
+          cards.push("<div class='bt-card'>"
+            + "<span class='glyph'>↑</span>"
+            + "<p class='role'>Rising · the door you walk through</p>"
+            + "<h3>Needs the hour</h3>"
+            + "<p class='deg'>Ascendant</p>"
+            + "<p class='reading'>Your Rising sign belongs to the exact hour and minute — it changes about every two hours. Add a birth time any time and this card completes itself.</p></div>");
+        }
+        $("bigThree").innerHTML = cards.join("");
+        var btText = "My Big Three — Sun in " + sunS.name + ", Moon in " + moonS.name
+          + (chart.angles ? ", " + risS.name + " Rising" : " (Rising needs my birth time)")
+          + " · cast with the SPELL Apothecary birth chart calculator";
+        $("copyBtn").onclick = function () {
+          function done() { $("copyStatus").textContent = "Copied — paste it anywhere."; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(btText).then(done, function () { $("copyStatus").textContent = btText; });
+          } else { $("copyStatus").textContent = btText; }
+        };
+      }
+
+      /* ---------- The wheel (SVG) ---------- */
+      function polar(cx, cy, r, angDeg) {
+        return [cx + r * cosd(angDeg), cy - r * sind(angDeg)];
+      }
+      function drawWheel(chart, aspects) {
+        var S = 520, cx = S / 2, cy = S / 2;
+        var asc = chart.angles ? chart.angles.asc : 0;
+        function ang(lonDeg) { return 180 - rev(lonDeg - asc); }
+        var R_OUT = 252, R_SIGN_IN = 208, R_DEG_IN = 196, R_HOUSE_IN = 118, R_ASP = 112;
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var ink = dark ? "#EDE5D3" : "#2A2723";
+        var soft = dark ? "#C4BBA6" : "#5C554B";
+        var line = dark ? "#4A4148" : "#D8CFBB";
+        var brass = dark ? "#C9A45C" : "#B08A42";
+        var hardC = dark ? "#D08A94" : "#8A3B47";
+        var softC = dark ? "#93A78C" : "#788872";
+        var out = [];
+        out.push("<svg viewBox='0 0 " + S + " " + S + "' role='img' aria-label='Birth chart wheel'>");
+        out.push("<circle cx='" + cx + "' cy='" + cy + "' r='" + R_OUT + "' fill='none' stroke='" + line + "'/>");
+        out.push("<circle cx='" + cx + "' cy='" + cy + "' r='" + R_SIGN_IN + "' fill='none' stroke='" + line + "'/>");
+        out.push("<circle cx='" + cx + "' cy='" + cy + "' r='" + R_DEG_IN + "' fill='none' stroke='" + line + "'/>");
+        out.push("<circle cx='" + cx + "' cy='" + cy + "' r='" + R_ASP + "' fill='none' stroke='" + line + "'/>");
+        /* Sign divisions, glyphs, degree ticks */
+        for (var s = 0; s < 12; s++) {
+          var a0 = ang(s * 30);
+          var p1 = polar(cx, cy, R_SIGN_IN, a0), p2 = polar(cx, cy, R_OUT, a0);
+          out.push("<line x1='" + p1[0] + "' y1='" + p1[1] + "' x2='" + p2[0] + "' y2='" + p2[1] + "' stroke='" + line + "'/>");
+          var mid = polar(cx, cy, (R_OUT + R_SIGN_IN) / 2 + 2, ang(s * 30 + 15));
+          out.push("<text x='" + mid[0] + "' y='" + mid[1] + "' font-size='21' fill='" + brass + "' text-anchor='middle' dominant-baseline='middle'>" + SIGNS[s].glyph + "\uFE0E</text>");
+          for (var t = 0; t < 30; t += 5) {
+            var ta = ang(s * 30 + t);
+            var q1 = polar(cx, cy, R_DEG_IN, ta), q2 = polar(cx, cy, R_DEG_IN + (t % 10 === 0 ? 9 : 5), ta);
+            out.push("<line x1='" + q1[0] + "' y1='" + q1[1] + "' x2='" + q2[0] + "' y2='" + q2[1] + "' stroke='" + line + "'/>");
+          }
+        }
+        /* Aspect lines */
+        aspects.forEach(function (asp) {
+          var pa = polar(cx, cy, R_ASP - 2, ang(asp.a.lon)), pb = polar(cx, cy, R_ASP - 2, ang(asp.b.lon));
+          var col = asp.type.kind === "hard" ? hardC : (asp.type.kind === "soft" ? softC : brass);
+          out.push("<line x1='" + pa[0] + "' y1='" + pa[1] + "' x2='" + pb[0] + "' y2='" + pb[1] + "' stroke='" + col + "' stroke-width='1' opacity='0.65'/>");
+        });
+        /* House cusps + numbers */
+        if (chart.cusps) {
+          for (var h = 1; h <= 12; h++) {
+            var ca = ang(chart.cusps[h]);
+            var isAngle = (h === 1 || h === 10);
+            var cp1 = polar(cx, cy, R_ASP, ca), cp2 = polar(cx, cy, R_DEG_IN, ca);
+            out.push("<line x1='" + cp1[0] + "' y1='" + cp1[1] + "' x2='" + cp2[0] + "' y2='" + cp2[1] + "' stroke='" + (isAngle ? brass : line) + "' stroke-width='" + (isAngle ? 2 : 1) + "'/>");
+            var next = chart.cusps[h === 12 ? 1 : h + 1];
+            var midLon = chart.cusps[h] + rev(next - chart.cusps[h]) / 2;
+            var hp = polar(cx, cy, (R_HOUSE_IN + R_ASP) / 2 + 8, ang(midLon));
+            out.push("<text x='" + hp[0] + "' y='" + hp[1] + "' font-size='11' fill='" + soft + "' text-anchor='middle' dominant-baseline='middle'>" + h + "</text>");
+          }
+          var ascP = polar(cx, cy, R_OUT + 2, 180), mcA = ang(chart.angles.mc);
+          var mcP = polar(cx, cy, R_OUT + 2, mcA);
+          out.push("<text x='" + (cx - R_OUT + 2) + "' y='" + (cy - 14) + "' font-size='12' fill='" + brass + "' font-weight='bold'>ASC</text>");
+          out.push("<text x='" + mcP[0] + "' y='" + mcP[1] + "' font-size='12' fill='" + brass + "' font-weight='bold' text-anchor='middle'>MC</text>");
+        }
+        /* Planet glyphs — nudge apart when crowded */
+        var pts = PLANETS.map(function (p) { return { name: p.name, glyph: p.glyph, lon: chart.positions[p.key].lon, disp: ang(chart.positions[p.key].lon) }; });
+        if (chart.angles) {
+          pts.push({ name: "Ascendant", glyph: "↑", lon: chart.angles.asc, disp: ang(chart.angles.asc), skip: true });
+        }
+        var placed = pts.filter(function (p) { return !p.skip; }).sort(function (a, b) { return a.disp - b.disp; });
+        for (var i = 1; i < placed.length; i++) {
+          if (placed[i].disp - placed[i - 1].disp < 7) placed[i].disp = placed[i - 1].disp + 7;
+        }
+        placed.forEach(function (p) {
+          var trueA = ang(p.lon);
+          var tp = polar(cx, cy, R_DEG_IN - 2, trueA), tp2 = polar(cx, cy, R_HOUSE_IN + 26, trueA);
+          out.push("<line x1='" + tp[0] + "' y1='" + tp[1] + "' x2='" + tp2[0] + "' y2='" + tp2[1] + "' stroke='" + brass + "' stroke-width='1'/>");
+          var gp = polar(cx, cy, (R_DEG_IN + R_HOUSE_IN) / 2 + 6, p.disp);
+          out.push("<text x='" + gp[0] + "' y='" + gp[1] + "' font-size='19' fill='" + ink + "' text-anchor='middle' dominant-baseline='middle'>" + p.glyph + "\uFE0E</text>");
+          var within = rev(p.lon) % 30;
+          var dp = polar(cx, cy, (R_DEG_IN + R_HOUSE_IN) / 2 - 16, p.disp);
+          out.push("<text x='" + dp[0] + "' y='" + dp[1] + "' font-size='9.5' fill='" + soft + "' text-anchor='middle' dominant-baseline='middle'>" + Math.floor(within) + "°</text>");
+        });
+        out.push("</svg>");
+        return out.join("");
+      }
+
+      /* ---------- Tables / cards ---------- */
+      function renderPlacements(chart) {
+        var rows = [], cards = [];
+        function addRow(glyph, name, lonDeg, houseTxt, retro) {
+          var s = signOf(lonDeg);
+          rows.push("<tr><td><span class='pl-glyph'>" + glyph + "</span>" + name + "</td><td>" + s.glyph + "\uFE0E " + s.name + "</td><td>" + fmtDeg(lonDeg) + "</td><td>" + houseTxt + "</td></tr>");
+          cards.push("<div class='placement-card'><div class='pc-head'><span class='pc-name'>" + glyph + " " + name + "</span><span class='pc-sign'>" + s.glyph + "\uFE0E " + s.name + " " + fmtDeg(lonDeg) + "</span></div><div class='pc-meta'>" + houseTxt + (retro ? " · Retrograde" : "") + " · " + s.element + "</div></div>");
+        }
+        PLANETS.forEach(function (p) {
+          addRow(p.glyph, p.name + (chart.retro && chart.retro[p.key] ? " ℞" : ""), chart.positions[p.key].lon, houseLabel(chart, chart.positions[p.key].lon), !!(chart.retro && chart.retro[p.key]));
+        });
+        if (chart.angles) {
+          addRow("↑", "Ascendant", chart.angles.asc, "House 1", false);
+          addRow("MC", "Midheaven", chart.angles.mc, "House 10", false);
+        }
+        $("placementTableWrap").innerHTML =
+          "<table class='chart-table'><thead><tr><th>Placement</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+        $("placementCards").innerHTML = cards.join("");
+      }
+
+      function renderAspects(chart) {
+        var points = PLANETS.map(function (p) { return { name: p.name, glyph: p.glyph, lon: chart.positions[p.key].lon }; });
+        if (chart.angles) {
+          points.push({ name: "Ascendant", glyph: "↑", lon: chart.angles.asc });
+          points.push({ name: "Midheaven", glyph: "MC", lon: chart.angles.mc });
+        }
+        var aspects = findAspects(points);
+        if (!aspects.length) {
+          $("aspectWrap").innerHTML = "<p class='hint'>No major aspects within orb in this chart — a rare, quiet sky.</p>";
+          $("aspectCards").innerHTML = "";
+          return aspects;
+        }
+        var rows = aspects.map(function (a) {
+          var col = a.type.kind === "hard" ? "var(--hard)" : (a.type.kind === "soft" ? "var(--soft-aspect)" : "var(--accent-ink)");
+          return "<tr><td>" + a.a.glyph + " " + a.a.name + "</td><td style='color:" + col + ";font-size:1.1rem'>" + a.type.glyph + "</td><td>" + a.b.glyph + " " + a.b.name + "</td><td>" + a.type.name + "</td><td>orb " + a.orb.toFixed(1) + "°</td></tr>";
+        });
+        $("aspectWrap").innerHTML =
+          "<table class='chart-table'><thead><tr><th>Planet</th><th></th><th>Planet</th><th>Aspect</th><th>Orb</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+        $("aspectCards").innerHTML = aspects.map(function (a) {
+          return "<div class='placement-card'><div class='pc-head'><span class='pc-name'>" + a.a.glyph + " " + a.a.name + " " + a.type.glyph + " " + a.b.glyph + " " + a.b.name + "</span></div><div class='pc-meta'>" + a.type.name + " · orb " + a.orb.toFixed(1) + "°</div></div>";
+        }).join("");
+        return aspects;
+      }
+
+      function renderAll() {
+        var chart = state;
+        renderBigThree(chart);
+        var aspects = renderAspects(chart);
+        $("wheelBox").innerHTML = drawWheel(chart, aspects);
+        renderPlacements(chart);
+        var inp = chart.input;
+        var meta = "Cast for " + inp.dateText + (inp.timeKnown ? ", " + inp.timeText : " (time unknown — cast for noon)")
+          + " · " + inp.placeText + " · " + (chart.cusps ? (inp.system === "whole" ? "Whole Sign houses" : "Placidus houses") : "houses need a birth time");
+        $("chartMeta").textContent = meta;
+        $("houseToggleRow").style.display = chart.cusps ? "" : "none";
+        $("houseNote").style.display = chart.cusps ? "" : "none";
+        $("results").classList.add("show");
+      }
+
+      /* House-system toggle */
+      $("btnPlacidus").addEventListener("click", function () { setSystem("placidus"); });
+      $("btnWhole").addEventListener("click", function () { setSystem("whole"); });
+      function setSystem(sys) {
+        if (!state) return;
+        state.input.system = sys;
+        $("btnPlacidus").setAttribute("aria-pressed", sys === "placidus" ? "true" : "false");
+        $("btnWhole").setAttribute("aria-pressed", sys === "whole" ? "true" : "false");
+        if (state.angles) state.cusps = computeCusps(state.angles, state.input.lat, sys);
+        renderAll();
+      }
+
+      /* ---------- Submit ---------- */
+      $("chartForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var err = $("formError");
+        function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+        err.style.display = "none";
+
+        var dateVal = $("birthDate").value;
+        if (!dateVal) { fail("Add your birth date — the day is the one thing we can't guess."); return; }
+        var dp = dateVal.split("-").map(Number);
+        var timeUnknown = $("timeUnknown").checked;
+        var timeVal = $("birthTime").value;
+        if (!timeUnknown && !timeVal) { fail("Add your birth time, or check “I don't know my birth time.”"); return; }
+        var hh = 12, mm = 0, timeText = "";
+        if (!timeUnknown) {
+          var tp = timeVal.split(":").map(Number);
+          hh = tp[0]; mm = tp[1];
+          var ampm = hh >= 12 ? "PM" : "AM";
+          var h12 = hh % 12 === 0 ? 12 : hh % 12;
+          timeText = h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + ampm;
+        }
+
+        /* Resolve place: listed city wins; otherwise manual coordinates. */
+        var placeVal = $("birthPlace").value.trim();
+        var city = null;
+        for (var i = 0; i < CITIES.length; i++) { if (CITIES[i][0] === placeVal) { city = CITIES[i]; break; } }
+        var lat, lon, tz, placeText;
+        if (city) {
+          lat = city[1]; lon = city[2]; tz = city[3]; placeText = city[0];
+        } else {
+          var mLat = parseFloat($("manualLat").value), mLon = parseFloat($("manualLon").value);
+          if (isNaN(mLat) || isNaN(mLon)) {
+            fail("Pick your birth place from the list as you type — or open “Enter coordinates instead” and add latitude and longitude.");
+            if (!$("manualBox").open) $("manualBox").open = true;
+            return;
+          }
+          lat = mLat; lon = mLon; tz = $("manualTz").value;
+          placeText = "custom coordinates (" + lat.toFixed(4) + ", " + lon.toFixed(4) + ")";
+        }
+        if (lat < -89.9 || lat > 89.9) { fail("That latitude is too close to a pole for house calculations — check the number and try again."); return; }
+
+        var utcMs = localToUtcMs(tz, dp[0], dp[1], dp[2], hh, mm);
+        var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        var input = {
+          utcMs: utcMs, lat: lat, lon: lon, tz: tz,
+          timeKnown: !timeUnknown,
+          system: $("btnWhole").getAttribute("aria-pressed") === "true" ? "whole" : "placidus",
+          dateText: monthNames[dp[1] - 1] + " " + dp[2] + ", " + dp[0],
+          timeText: timeText, placeText: placeText
+        };
+        state = computeChart(input);
+        renderAll();
+        $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      /* Time-unknown checkbox dims the time field. */
+      $("timeUnknown").addEventListener("change", function () {
+        $("birthTime").disabled = this.checked;
+        $("birthTime").style.opacity = this.checked ? "0.45" : "1";
+      });
+    </script>
+    <script>
+      "use strict";
+      /* ============================================================
+         NOTES — in-tab only. Nothing is stored or sent; copy or
+         download is how a note leaves the page. A note added after
+         casting is stamped with that chart's details.
+         ============================================================ */
+      (function () {
+        var $n = function (id) { return document.getElementById(id); };
+        var notes = [];
+        var editingIndex = -1;
+        var clearArmed = false;
+
+        function setStatus(msg) { $n("notesStatus").textContent = msg || ""; }
+
+        function currentChartContext() {
+          var results = $n("results"), meta = $n("chartMeta");
+          if (results && results.classList.contains("show") && meta && meta.textContent.trim()) {
+            return meta.textContent.trim();
+          }
+          return "";
+        }
+
+        function refreshButtons() {
+          var has = notes.length > 0;
+          $n("notesCopyBtn").disabled = !has;
+          $n("notesDownloadBtn").disabled = !has;
+          $n("notesClearBtn").disabled = !has;
+          $n("notesEmpty").style.display = has ? "none" : "";
+          if (!has) { clearArmed = false; $n("notesClearBtn").textContent = "Clear all"; }
+        }
+
+        function renderNotes() {
+          var list = $n("notesList");
+          list.innerHTML = "";
+          notes.forEach(function (note, i) {
+            var card = document.createElement("article");
+            card.className = "note-card";
+
+            var head = document.createElement("div");
+            head.className = "note-head";
+            var title = document.createElement("h3");
+            title.className = "note-title";
+            title.textContent = note.title || "Untitled note";
+            var when = document.createElement("span");
+            when.className = "note-when";
+            when.textContent = note.when;
+            head.appendChild(title);
+            head.appendChild(when);
+            card.appendChild(head);
+
+            if (note.context) {
+              var ctx = document.createElement("p");
+              ctx.className = "note-context";
+              ctx.textContent = note.context;
+              card.appendChild(ctx);
+            }
+
+            var body = document.createElement("p");
+            body.className = "note-body";
+            body.textContent = note.body;
+            card.appendChild(body);
+
+            var actions = document.createElement("div");
+            actions.className = "note-actions";
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "btn-quiet";
+            editBtn.textContent = "Edit";
+            editBtn.addEventListener("click", function () { startEdit(i); });
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-quiet";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", function () {
+              notes.splice(i, 1);
+              if (editingIndex === i) cancelEdit();
+              else if (editingIndex > i) editingIndex -= 1;
+              renderNotes();
+              setStatus("Note deleted.");
+            });
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+            card.appendChild(actions);
+
+            list.appendChild(card);
+          });
+          refreshButtons();
+        }
+
+        function startEdit(i) {
+          editingIndex = i;
+          $n("noteTitle").value = notes[i].title;
+          $n("noteBody").value = notes[i].body;
+          $n("noteAddBtn").textContent = "Save changes";
+          $n("noteCancelBtn").hidden = false;
+          setStatus("Editing your note — save when you're done.");
+          $n("noteBody").focus();
+          $n("noteBody").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function cancelEdit() {
+          editingIndex = -1;
+          $n("noteTitle").value = "";
+          $n("noteBody").value = "";
+          $n("noteAddBtn").textContent = "Add note";
+          $n("noteCancelBtn").hidden = true;
+        }
+
+        function submitNote() {
+          var body = $n("noteBody").value.trim();
+          if (!body) {
+            setStatus("Write a little something first, then add the note.");
+            $n("noteBody").focus();
+            return;
+          }
+          var title = $n("noteTitle").value.trim();
+          if (editingIndex >= 0 && notes[editingIndex]) {
+            notes[editingIndex].title = title;
+            notes[editingIndex].body = body;
+            cancelEdit();
+            renderNotes();
+            setStatus("Changes saved to your note.");
+            return;
+          }
+          notes.push({
+            title: title,
+            body: body,
+            context: currentChartContext(),
+            when: new Date().toLocaleString(undefined, {
+              year: "numeric", month: "short", day: "numeric",
+              hour: "numeric", minute: "2-digit"
+            })
+          });
+          $n("noteTitle").value = "";
+          $n("noteBody").value = "";
+          renderNotes();
+          setStatus("Note added below. Copy or download your notes to keep them beyond this tab.");
+        }
+
+        function notesAsText() {
+          var parts = ["Notes on my birth chart reading — SPELL Apothecary", ""];
+          notes.forEach(function (note) {
+            parts.push(note.title || "Untitled note");
+            parts.push(note.when + (note.context ? " · " + note.context : ""));
+            parts.push(note.body);
+            parts.push("");
+          });
+          return parts.join("\n").trim() + "\n";
+        }
+
+        $n("noteAddBtn").addEventListener("click", submitNote);
+        $n("noteCancelBtn").addEventListener("click", function () {
+          cancelEdit();
+          setStatus("Edit cancelled — your note is unchanged.");
+        });
+        $n("noteBody").addEventListener("keydown", function (ev) {
+          if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") submitNote();
+        });
+        $n("noteTitle").addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") { ev.preventDefault(); submitNote(); }
+        });
+
+        $n("notesCopyBtn").addEventListener("click", function () {
+          var text = notesAsText();
+          function done() { setStatus("All notes copied — paste them wherever you keep such things."); }
+          function fail() { setStatus("Copy didn't work in this browser — use Download notes instead."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fail);
+          } else { fail(); }
+        });
+
+        $n("notesDownloadBtn").addEventListener("click", function () {
+          var blob = new Blob([notesAsText()], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "birth-chart-notes.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setStatus("Notes downloaded as birth-chart-notes.txt.");
+        });
+
+        $n("notesClearBtn").addEventListener("click", function () {
+          if (!clearArmed) {
+            clearArmed = true;
+            this.textContent = "Tap again to clear all notes";
+            setStatus("This removes every note in this tab. Download first if you want to keep them.");
+            return;
+          }
+          notes = [];
+          cancelEdit();
+          renderNotes();
+          setStatus("All notes cleared.");
+        });
+
+        renderNotes();
+      })();
+    </script>
+  </body>
+</html>
