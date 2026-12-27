@@ -787,7 +787,7 @@
         jupiter: function (d) { return { N: 100.4542 + 2.76854e-5 * d, i: 1.3030 - 1.557e-7 * d, w: 273.8777 + 1.64505e-5 * d, a: 5.20256, e: 0.048498 + 4.469e-9 * d, M: 19.8950 + 0.0830853001 * d }; },
         saturn:  function (d) { return { N: 113.6634 + 2.38980e-5 * d, i: 2.4886 - 1.081e-7 * d, w: 339.3939 + 2.97661e-5 * d, a: 9.55475, e: 0.055546 - 9.499e-9 * d, M: 316.9670 + 0.0334442282 * d }; },
         uranus:  function (d) { return { N: 74.0005 + 1.3978e-5 * d, i: 0.7733 + 1.9e-8 * d, w: 96.6612 + 3.0565e-5 * d, a: 19.18171 - 1.55e-8 * d, e: 0.047318 + 7.45e-9 * d, M: 142.5905 + 0.011725806 * d }; },
-        neptune: function (d) { return { N: 131.7806 + 3.0173e-5 * d, i: 1.7700 - 2.55e-7 * d, w: 272.8461 - 6.027e-6 * d, a: 30.05826 + 3.313e-8 * d, e: 0.008606 + 2.15e-9 * d, M: 256.2280 + 0.005995147 * d }; }
+        neptune: function (d) { return { N: 131.7806 + 3.0173e-5 * d, i: 1.7700 - 2.55e-7 * d, w: 272.8461 - 6.027e-6 * d, a: 30.05826 + 3.313e-8 * d, e: 0.008606 + 2.15e-9 * d, M: 260.2471 + 0.005995147 * d }; }
       };
 
       /* Solve Kepler's equation for the eccentric anomaly, then give
@@ -822,7 +822,7 @@
       /* Geocentric ecliptic longitude/latitude for one body. */
       function planetLonLat(key, d, sunPos) {
         if (key === "sun") { var s = sunLonLat(d); return { lon: s.lon, lat: 0 }; }
-        if (key === "pluto") return plutoLonLat(d);
+        if (key === "pluto") return plutoLonLat(d, sunPos);
         var el = ELEMENTS[key](d);
         if (key === "moon") {
           var mh = helioXYZ(el); /* Moon elements are already geocentric */
@@ -846,8 +846,7 @@
         }
         var h = helioXYZ(el);
         var xs = sunPos.x, ys = sunPos.y;
-        var xg = h.x + xs, yg = h.y + ys, zg = h.z;
-        var lonG = rev(atan2d(yg, xg)), latG = atan2d(zg, Math.sqrt(xg * xg + yg * yg));
+        var lonG = h.lon, latG = h.lat;
         /* Perturbations for the outer giants (Schlyter). */
         var Mj = rev(ELEMENTS.jupiter(d).M), Msa = rev(ELEMENTS.saturn(d).M), Mu = rev(ELEMENTS.uranus(d).M);
         if (key === "jupiter") {
@@ -864,19 +863,30 @@
           lonG += 0.040 * sind(Msa - 2 * Mu + 6) + 0.035 * sind(Msa - 3 * Mu + 33)
                   - 0.015 * sind(Mj - Mu + 20);
         }
-        return { lon: rev(lonG), lat: latG };
+        /* Apply the heliocentric perturbations before the Earth-centered conversion. */
+        var xg = h.r * cosd(lonG) * cosd(latG) + xs;
+        var yg = h.r * sind(lonG) * cosd(latG) + ys;
+        var zg = h.r * sind(latG);
+        return { lon: rev(atan2d(yg, xg)), lat: atan2d(zg, Math.sqrt(xg*xg + yg*yg)) };
       }
 
-      function plutoLonLat(d) {
-        var P = 238.9508 + 0.00400703 * d;
+      function plutoLonLat(d, sunPos) {
+        var S = 50.03 + 0.033459652 * d;
+        var P = 238.95 + 0.003968789 * d;
         var lon = 238.9508 + 0.00400703 * d
           - 19.799 * sind(P) + 19.848 * cosd(P) + 0.897 * sind(2 * P) - 4.956 * cosd(2 * P)
           + 0.610 * sind(3 * P) + 1.211 * cosd(3 * P) - 0.341 * sind(4 * P) - 0.190 * cosd(4 * P)
-          + 0.128 * sind(5 * P) - 0.034 * cosd(5 * P) - 0.038 * sind(6 * P) + 0.031 * cosd(6 * P);
+          + 0.128 * sind(5 * P) - 0.034 * cosd(5 * P) - 0.038 * sind(6 * P) + 0.031 * cosd(6 * P)
+          + 0.020 * sind(S - P) - 0.010 * cosd(S - P);
         var lat = -3.9082 - 5.453 * sind(P) - 14.975 * cosd(P) + 3.527 * sind(2 * P) + 1.673 * cosd(2 * P)
           - 1.051 * sind(3 * P) + 0.328 * cosd(3 * P) + 0.179 * sind(4 * P) - 0.292 * cosd(4 * P)
-          + 0.019 * sind(5 * P) + 0.100 * cosd(5 * P) - 0.031 * sind(6 * P) - 0.026 * cosd(6 * P);
-        return { lon: rev(lon), lat: lat };
+          + 0.019 * sind(5 * P) + 0.100 * cosd(5 * P) - 0.031 * sind(6 * P) - 0.026 * cosd(6 * P) + 0.011 * cosd(S - P);
+        var r = 40.72 + 6.68 * sind(P) + 6.90 * cosd(P)
+          - 1.18 * sind(2 * P) - 0.03 * cosd(2 * P) + 0.15 * sind(3 * P) - 0.14 * cosd(3 * P);
+        var x = r * cosd(lon) * cosd(lat) + sunPos.x;
+        var y = r * sind(lon) * cosd(lat) + sunPos.y;
+        var z = r * sind(lat);
+        return { lon: rev(atan2d(y, x)), lat: atan2d(z, Math.sqrt(x*x + y*y)) };
       }
 
       /* Mean lunar node. */
@@ -887,17 +897,17 @@
          Sidereal time turns the universal moment + your longitude
          into the local sky. From it: Midheaven, Ascendant, cusps.
          ============================================================ */
+      /* Preserve both signs passed to atan2: the other meridian intersection is the IC. */
+      function midheavenLongitude(ramc, eps) {
+        return rev(atan2d(sind(ramc), cosd(ramc) * cosd(eps)));
+      }
       function computeAngles(utcMs, lat, lonEast) {
         var d = dayNumber(utcMs);
-        var sun = sunLonLat(d);
-        var gmst0 = rev(sun.Ms + sun.ws + 180) / 15; /* hours */
-        var t = new Date(utcMs);
-        var ut = t.getUTCHours() + t.getUTCMinutes() / 60 + t.getUTCSeconds() / 3600;
-        var lst = rev((gmst0 + ut + lonEast / 15) * 15); /* degrees */
+        var du = d - 1.5, T = du / 36525;
+        var lst = rev(280.46061837 + 360.98564736629 * du + 0.000387933 * T*T - T*T*T/38710000 + lonEast); /* GMST + longitude, degrees */
         var ramc = lst;
         var eps = 23.4393 - 3.563e-7 * d;
-        var mc = rev(atan2d(tand(ramc), cosd(eps)));
-        if (Math.abs(rev(mc - ramc)) > 90) mc = rev(mc + 180);
+        var mc = midheavenLongitude(ramc, eps);
         var asc = rev(atan2d(cosd(ramc), -(sind(ramc) * cosd(eps) + tand(lat) * sind(eps))));
         return { lst: lst, ramc: ramc, eps: eps, mc: mc, asc: asc };
       }
@@ -927,8 +937,7 @@
         }
         function f(lonDeg) { return hourAngle(lonDeg) - target(lonDeg); }
         /* Quadrants (ecliptic longitude ranges) for each cusp. */
-        var mcLon = rev(atan2d(tand(ramc), cosd(eps)));
-        if (Math.abs(rev(mcLon - ramc)) > 90) mcLon = rev(mcLon + 180);
+        var mcLon = midheavenLongitude(ramc, eps);
         var ascLon = rev(atan2d(cosd(ramc), -(sind(ramc) * cosd(eps) + tand(lat) * sind(eps))));
         var start, end;
         if (kind === 11 || kind === 12) { start = mcLon; end = ascLon; }
@@ -1257,7 +1266,7 @@
         });
         if (chart.angles) {
           addRow("↑", "Ascendant", chart.angles.asc, "House 1", false);
-          addRow("MC", "Midheaven", chart.angles.mc, "House 10", false);
+          addRow("MC", "Midheaven", chart.angles.mc, houseLabel(chart, chart.angles.mc), false);
         }
         $("placementTableWrap").innerHTML =
           "<table class='chart-table'><thead><tr><th>Placement</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
